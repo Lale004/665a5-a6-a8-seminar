@@ -1,0 +1,18 @@
+name: About File Change Checker
+
+on:
+  push:
+    branches:
+      - task/lale-qocayeva-2-pipeline
+    paths:
+      - 'lale_qocayeva/about.txt'
+
+jobs:
+  check_about_file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: About.txt changed!
+        run: echo "about.txt faylı dəyişdi 🎉"
