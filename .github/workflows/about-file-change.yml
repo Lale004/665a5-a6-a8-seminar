@@ -1,18 +1,26 @@
-name: About File Change Checker
+name: Lale_Qocayeva Pipeline
 
 on:
-  push:
+  pull_request:
     branches:
-      - task/lale-qocayeva-2-pipeline
-    paths:
-      - 'lale_qocayeva/about.txt'
+      - main
+      - master
 
 jobs:
-  check_about_file:
+  pr-check:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: About.txt changed!
-        run: echo "about.txt faylı dəyişdi 🎉"
+      - name: Minimal Success Test
+        run: |
+          echo "Pipeline işə düşdü!"
+          # Sadə test: faylın olub olmadığını yoxlayaq
+          if [ -f README.md ]; then
+            echo "README mövcuddur. Test uğurlu!"
+          else
+            echo "README tapılmadı. Test uğursuz!"
+            exit 1
+          fi
