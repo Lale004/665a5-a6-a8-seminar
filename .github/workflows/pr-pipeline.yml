@@ -1,0 +1,17 @@
+name: PR Pipeline
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  pr-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Success message
+        run: echo "Pipeline uğurla işə düşdü!"

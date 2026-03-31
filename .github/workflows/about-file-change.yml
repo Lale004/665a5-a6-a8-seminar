@@ -17,4 +17,3 @@ jobs:
       - name: Minimal Success Test
         run: |
           echo "Pipeline işə düşdü!"
-  
