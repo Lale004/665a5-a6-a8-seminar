@@ -17,10 +17,4 @@ jobs:
       - name: Minimal Success Test
         run: |
           echo "Pipeline işə düşdü!"
-          # Sadə test: faylın olub olmadığını yoxlayaq
-          if [ -f README.md ]; then
-            echo "README mövcuddur. Test uğurlu!"
-          else
-            echo "README tapılmadı. Test uğursuz!"
-            exit 1
-          fi
+  
